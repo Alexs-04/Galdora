@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Registro de usuario</title>
+    <link rel="stylesheet" href="css/register-user-style.css"/>
+</head>
+<body>
+<div class="container" role="main">
+    <div class="panel" aria-hidden="false">
+        <h1>Crear cuenta</h1>
+        <p>Rellena este formulario para crear una cuenta de usuario. Los campos marcados con <strong> *</strong> son
+            obligatorios.</p>
+        <p style="margin-top:16px" class="notice">Usa un email válido y una contraseña segura (mínimo 8 caracteres).</p>
+    </div>
+
+    <form id="registerForm" novalidate>
+        <div class="row">
+            <div class="col">
+                <label for="fullName">Nombre completo *</label>
+                <input id="fullName" name="fullName" type="text" required minlength="3" placeholder="Ej. Juan Pérez"/>
+            </div>
+            <div class="col">
+                <label for="birthDate">Fecha de nacimiento *</label>
+                <input id="birthDate" name="birthDate" type="date" required/>
+            </div>
+        </div>
+
+        <label for="email">Correo electrónico *</label>
+        <input id="email" name="email" type="email" required placeholder="ejemplo@dominio.com"/>
+
+        <label for="password">Contraseña *</label>
+        <div class="password-row">
+            <input id="password" name="password" type="password" required minlength="8"
+                   placeholder="Mínimo 8 caracteres" aria-describedby="pwdHelp"/>
+            <button type="button" class="toggle-pass" id="togglePass" aria-pressed="false"
+                    title="Mostrar/ocultar contraseña">👁️
+            </button>
+        </div>
+        <div id="pwdHelp" class="small">Recomendado: mezcla letras, números y símbolos.</div>
+
+        <label for="address">Dirección</label>
+        <textarea id="address" name="address" placeholder="Calle, número, colonia, ciudad..."></textarea>
+
+        <label for="phone">Teléfono / Número de contacto *</label>
+        <input id="phone" name="phone" type="tel" required pattern="^[0-9+\-\s]{7,20}$"
+               placeholder="5512345678 o +52 55 1234 5678"/>
+        <div class="small">Formato aceptado: números, espacios, + y - (7–20 caracteres).</div>
+
+        <div class="actions">
+            <button type="submit">Registrar cuenta</button>
+            <button type="button" class="secondary" id="resetBtn">Limpiar</button>
+        </div>
+
+        <div id="msg" role="status" aria-live="polite" style="margin-top:10px"></div>
+    </form>
+</div>
+<script src="js/register-user-script.js"></script>
+</body>
+</html>
