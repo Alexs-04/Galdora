@@ -1,4 +1,4 @@
-package atlix.util;
+package korebit.util;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -12,9 +12,9 @@ public class JPAUtil {
     static {
         Map<String, Object> overrides = new HashMap<>();
 
-        overrides.put("jakarta.persistence.jdbc.url", "jdbc:postgresql://localhost:5432/azura");
-        overrides.put("jakarta.persistence.jdbc.user", "postgres");
-        overrides.put("jakarta.persistence.jdbc.password", "12345678");
+        overrides.put("jakarta.persistence.jdbc.url", "jdbc:postgresql://localhost:5432/galdora?currentSchema=galdora");
+        overrides.put("jakarta.persistence.jdbc.user", "galdora_root");
+        overrides.put("jakarta.persistence.jdbc.password", "root");
         overrides.put("jakarta.persistence.jdbc.driver", "org.postgresql.Driver");
         overrides.put("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect");
         overrides.put("hibernate.hbm2ddl.auto", "update");
